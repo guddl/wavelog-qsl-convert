@@ -148,6 +148,14 @@ std_rig = Yaesu FT-891
 std_antenna = Vertical Dipole - 4m high
 ```
 
+Mit `--config DATEI` liest das Script stattdessen eine andere Datei im selben Format, z. B. eine eigene für den Portabelbetrieb:
+
+```bash
+python3 qsl_convert.py mein-export.adi --config ~/portabel.conf
+```
+
+Die angegebene Datei ersetzt `~/.wavelog.conf` vollständig; Werte, die darin fehlen, werden nicht aus der Standarddatei ergänzt. Ist sie nicht lesbar, gibt es eine Warnung und die Konvertierung läuft ohne Standard-Setup weiter. `--no-std-setup` gilt unverändert auch zusammen mit `--config`: Die angegebene Datei wird gelesen (mit Warnung, falls das nicht klappt), `std_rig` und `std_antenna` daraus werden aber nicht verwendet.
+
 Die Werte gelten nur für QSOs ohne eigene Angabe: Ein `[rig]` im Kommentar hat Vorrang vor `std_rig`, ein `[antenna]` vor `std_antenna`. Vor dem Übernehmen fragt das Script nach (Enter = ja). `--std-setup` übernimmt ohne Frage, `--no-std-setup` lässt die Werte ohne Frage weg. Läuft das Script weder in einem interaktiven Terminal noch in LogDeck, werden sie nur mit `--std-setup` verwendet.
 
 ### POTA
@@ -248,6 +256,7 @@ python3 qsl_convert.py <export.adi|export.csv> [ausgabe.csv] [optionen]
 |---|---|
 | `--no-pota` | Keine Parknamen bei der POTA-API abfragen |
 | `--std-setup` / `--no-std-setup` | `std_rig` und `std_antenna` aus `~/.wavelog.conf` ohne Nachfrage übernehmen bzw. nicht verwenden |
+| `--config DATEI` | Andere Konfigurationsdatei verwenden (Standard: `~/.wavelog.conf`) |
 | `--pota-slots N` | Anzahl der Spalten `POTA_n` (Standard 4; die Vorlage muss dazu passen) |
 | `--no-qrz` | Keine Umschlag-Adressen abfragen (bei `--aufgabe alles`) |
 | `--umschlaege DATEI` | Ausgabename für die Umschlag-CSV |

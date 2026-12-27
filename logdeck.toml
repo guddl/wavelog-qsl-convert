@@ -57,8 +57,19 @@ label_en = "Use default setup without asking"
 type = "bool"
 flag = "--std-setup"
 default = false
-help = "std_rig und std_antenna aus ~/.wavelog.conf für QSOs ohne [rig] bzw. [antenna] im Kommentar. Aus: es wird nachgefragt."
-help_en = "std_rig and std_antenna from ~/.wavelog.conf for QSOs without [rig] or [antenna] in the comment. Off: you are asked."
+help = "std_rig und std_antenna aus ~/.wavelog.conf (oder der Konfigurationsdatei) für QSOs ohne [rig] bzw. [antenna] im Kommentar. Aus: es wird nachgefragt."
+help_en = "std_rig and std_antenna from ~/.wavelog.conf (or the config file) for QSOs without [rig] or [antenna] in the comment. Off: you are asked."
+
+[[param]]
+id = "config"
+label = "Konfigurationsdatei"
+label_en = "Config file"
+type = "file"
+accept = ["conf", "ini"]
+flag = "--config"
+advanced = true
+help = "Andere Konfigurationsdatei verwenden. Standard ist ~/.wavelog.conf."
+help_en = "Use a different config file. Default is ~/.wavelog.conf."
 
 [[param]]
 id = "pdf"
